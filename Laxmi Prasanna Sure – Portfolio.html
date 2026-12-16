@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laxmi Prasanna Sure – Portfolio</title>
+<meta name="claude:search" content="A single-page personal portfolio for a computer science engineering student. Sections cover career objective, skills, education, a traffic management project, an internship and contact details. A style switcher morphs the whole page between soft neumorphism, frosted glass, brutalism and neon looks. Resembles a student developer resume site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e3e9f6;--bgimg:none;--fg:#2b3040;--mut:#5d6579;
+  --card:#e3e9f6;--bd:1px solid transparent;
+  --sh:8px 8px 16px #bcc7e0,-8px -8px 16px #fff;
+  --shin:inset 4px 4px 8px #bcc7e0,inset -4px -4px 8px #fff;
+  --rad:22px;--acc:#1d4ed8;--accfg:#fff;--blur:none;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020;--fg:#eef2ff;--mut:#a9b3d1;
+    --bgimg:radial-gradient(60rem 30rem at 10% -10%,#1e40af99,transparent),radial-gradient(50rem 30rem at 100% 10%,#0ea5e955,transparent),radial-gradient(40rem 30rem at 50% 100%,#3730a355,transparent);
+    --card:rgba(255,255,255,.07);--bd:1px solid rgba(255,255,255,.18);
+    --sh:0 10px 30px rgba(0,0,0,.35);--shin:inset 0 0 0 1px rgba(255,255,255,.2);
+    --rad:20px;--acc:#60a5fa;--accfg:#04162e;--blur:blur(16px);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020;--fg:#eef2ff;--mut:#a9b3d1;
+  --bgimg:radial-gradient(60rem 30rem at 10% -10%,#1e40af99,transparent),radial-gradient(50rem 30rem at 100% 10%,#0ea5e955,transparent),radial-gradient(40rem 30rem at 50% 100%,#3730a355,transparent);
+  --card:rgba(255,255,255,.07);--bd:1px solid rgba(255,255,255,.18);
+  --sh:0 10px 30px rgba(0,0,0,.35);--shin:inset 0 0 0 1px rgba(255,255,255,.2);
+  --rad:20px;--acc:#60a5fa;--accfg:#04162e;--blur:blur(16px);
+}
+:root[data-style="brutal"]{
+  --bg:#bfdbfe;--bgimg:none;--fg:#000;--mut:#222;--card:#fff;--bd:3px solid #000;
+  --sh:6px 6px 0 #000;--shin:inset 0 0 0 3px #000;--rad:0px;--acc:#2563eb;--accfg:#fff;--blur:none;
+}
+:root[data-style="neon"]{
+  --bg:#07040f;--bgimg:radial-gradient(40rem 25rem at 80% 0,#3b82f644,transparent);--fg:#f3e9ff;--mut:#b9a6d6;
+  --card:#0f0820;--bd:1px solid #3b82f6;--sh:0 0 18px #3b82f666;--shin:inset 0 0 10px #19f5ff66;
+  --rad:6px;--acc:#19f5ff;--accfg:#001417;--blur:none;
+}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg) var(--bgimg) no-repeat fixed;color:var(--fg);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif;transition:background-color .4s,color .4s}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+main,header,footer{width:min(60rem,100% - 2rem);margin-inline:auto}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:1.25rem 0;font-weight:600}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--fg)}
+.hero{padding:2.5rem 0 1.5rem}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);font-weight:800;letter-spacing:-.03em}
+.hero p.role{font-size:1.25rem;color:var(--mut);margin:.75rem 0 1.5rem;max-width:34rem}
+.switch{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.switch span{font-weight:600;margin-right:.25rem}
+button,.btn{font:600 .95rem Figtree,sans-serif;color:var(--fg);background:var(--card);border:var(--bd);border-radius:var(--rad);padding:.55rem 1rem;box-shadow:var(--sh);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s}
+button:active{transform:scale(.97)}
+button[aria-pressed="true"]{background:var(--acc);color:var(--accfg);box-shadow:var(--shin)}
+section{padding:2rem 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:1rem}
+.card{background:var(--card);border:var(--bd);border-radius:var(--rad);box-shadow:var(--sh);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:1.4rem;transition:all .4s}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card h3{font-size:1.2rem;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.25rem .75rem;border-radius:var(--rad);box-shadow:var(--shin);font-size:.95rem;border:var(--bd)}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.edu li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:center}
+.edu b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.edu small{color:var(--mut);font-size:.95rem}
+.tag{background:var(--acc);color:var(--accfg);padding:.2rem .8rem;border-radius:var(--rad);font-weight:600;font-size:.9rem;border:var(--bd)}
+ul.pts{margin:.6rem 0 0;padding-left:1.2rem}
+ul.pts li{margin-bottom:.35rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center}
+.contact{display:flex;flex-wrap:wrap;gap:.75rem}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#work">Projects &amp; internship</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hero">
+    <h1>Laxmi Prasanna Sure</h1>
+    <p class="role">B.Tech Computer Science Engineering student, looking for an entry-level software role.</p>
+    <div class="switch" role="group" aria-label="Page style">
+      <span>Pick a look:</span>
+      <button data-s="neumorph">Soft</button>
+      <button data-s="glass">Glass</button>
+      <button data-s="brutal">Brutal</button>
+      <button data-s="neon">Neon</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="about">
+    <h2>Career objective</h2>
+    <div class="card"><p style="margin:0">I’m a motivated, detail-oriented B.Tech Computer Science Engineering student. I want an entry-level software role where I can apply my programming, problem-solving and teamwork skills while contributing to the organization’s success.</p></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Programming</h3><ul class="chips"><li>C</li><li>Java</li><li>Python</li></ul></div>
+      <div class="card"><h3>Web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+      <div class="card"><h3>Database</h3><ul class="chips"><li>SQL</li></ul></div>
+      <div class="card"><h3>Tools</h3><ul class="chips"><li>Git</li><li>VS Code</li></ul></div>
+      <div class="card"><h3>Concepts</h3><ul class="chips"><li>Data Structures</li><li>OOP</li><li>DBMS</li></ul></div>
+      <div class="card"><h3>Soft skills</h3><ul class="chips"><li>Communication</li><li>Teamwork</li><li>Problem solving</li><li>Time management</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="card">
+      <ul class="edu">
+        <li><div><b>B.Tech in Computer Science Engineering</b><small>KITS College</small></div><span class="tag">Expected graduation: 2027</span></li>
+        <li><div><b>Intermediate</b><small>TSWRIES Tekulapalli</small></div><span class="tag">Percentage: 90%</span></li>
+        <li><div><b>SSC</b><small>TSWRIES Wyra</small></div><span class="tag">CGPA: 10.0</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Projects and internship</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="head"><h3>Smart Traffic Management for Urban Congestion</h3><span class="tag">Mini project</span></div>
+        <ul class="pts">
+          <li>Developed a smart traffic management system to reduce urban traffic congestion.</li>
+          <li>Focused on improving traffic flow using intelligent monitoring and control techniques.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="head"><h3>Full Stack Python Internship with AI</h3><span class="tag">Internship</span></div>
+        <ul class="pts">
+          <li>Gained practical experience in Full Stack Python development integrated with AI concepts.</li>
+          <li>Learned software development, debugging and teamwork.</li>
+        </ul>
+      </article>
+    </div>
+    <p style="margin:1.25rem 0 0"><b>Certification:</b> Communication skills certification. <b>Languages:</b> English, Telugu.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="margin:0 0 1rem">Telangana, India. I’m happy to hear about internships and entry-level roles.</p>
+      <div class="contact">
+        <a class="btn" href="mailto:sureprasanna12@gmail.com">Email sureprasanna12@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/laxmi-prasanna-sure-55b369302" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+        <a class="btn" href="tel:+919010472689">Call +91-9010472689</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© Laxmi Prasanna Sure</footer>
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('[data-s]');
+  function set(s){
+    if(s==='neumorph'){root.setAttribute('data-theme','light');root.removeAttribute('data-style')}
+    else if(s==='glass'){root.setAttribute('data-theme','dark');root.removeAttribute('data-style')}
+    else{root.removeAttribute('data-theme');root.setAttribute('data-style',s)}
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s))});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.s)})});
+  var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  set('neumorph');
+})();
+</script>
+</body>
+</html>
